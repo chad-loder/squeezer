@@ -31,6 +31,25 @@ options:
     description:
       - The repository in which the content should be present or absent.
     type: str
+  package:
+    description:
+      - Name of the deb package to query or remove.
+      - Fails if more than one package in the repository matches.
+      - Mutually exclusive with I(file).
+    type: str
+    version_added: "0.5.0"
+  version:
+    description:
+      - Version of the deb package to query or remove.
+      - Requires I(package).
+    type: str
+    version_added: "0.5.0"
+  architecture:
+    description:
+      - Architecture of the deb package to query or remove.
+      - Requires I(package).
+    type: str
+    version_added: "0.5.0"
 extends_documentation_fragment:
   - pulp.squeezer.pulp.entity_state
   - pulp.squeezer.pulp
@@ -60,17 +79,27 @@ EXAMPLES = r"""
     file: "data/important_package.deb"
     repository: "target_repository"
     state: "present"
+- name: "Remove a deb package by name and version"
+  deb_package:
+    api_url: "localhost:24817"
+    username: "admin"
+    password: "password"
+    package: "important-package"
+    version: "1.2.3-1"
+    architecture: "amd64"
+    repository: "target_repository"
+    state: "absent"
 """
 
 RETURN = r"""
   packages:
     description: "List of deb packages"
     type: "list"
-    returned: "when digest and file are not given"
+    returned: "when digest, file and package are not given"
   package:
     description: "The deb package details"
     type: "dict"
-    returned: "when digest or file are given"
+    returned: "when digest, file or package are given"
 """
 
 import os
@@ -90,6 +119,8 @@ except ImportError:
     PULP_GLUE_IMPORT_ERR = traceback.format_exc()
     PulpDebPackageContext = None
 
+LOOKUP_KEYS = ["package", "version", "architecture"]
+
 
 def main():
     with PulpEntityAnsibleModule(
@@ -102,11 +133,14 @@ def main():
             "file": {"type": "path"},
             "chunk_size": {"type": "int", "default": 33554432},
             "repository": {},
+            **{key: {} for key in LOOKUP_KEYS},
         },
         required_if=[
             ("state", "present", ["file", "repository"]),
-            ("state", "absesent", ["repository"]),
+            ("state", "absent", ["repository"]),
         ],
+        mutually_exclusive=[("file", "package")],
+        required_by={key: "package" for key in LOOKUP_KEYS if key != "package"},
     ) as module:
         sha256 = module.params["sha256"]
         if module.params["file"]:
@@ -119,14 +153,16 @@ def main():
             else:
                 sha256 = file_sha256
 
-        if sha256 is None and module.state == "absent":
+        lookup = {key: module.params[key] for key in LOOKUP_KEYS if module.params[key] is not None}
+        if sha256 is None and module.state == "absent" and "package" not in lookup:
             raise SqueezerException(
-                "One of 'file' and 'sha256' is required if 'state' is 'absent'."
+                "One of 'file', 'sha256' and 'package' is required if 'state' is 'absent'."
             )
 
-        natural_key = {
-            "sha256": sha256,
-        }
+        if lookup:
+            natural_key = {"sha256": sha256, **lookup} if sha256 else lookup
+        else:
+            natural_key = {"sha256": sha256}
         desired_attributes = {}
         defaults = {
             "file": module.params["file"],

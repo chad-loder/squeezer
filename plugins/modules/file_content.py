@@ -20,6 +20,7 @@ options:
   relative_path:
     description:
       - Relative path of the file content unit
+      - With I(state=absent), this alone identifies the content in the repository.
     type: str
   file:
     description:
@@ -122,15 +123,13 @@ def main():
             else:
                 sha256 = file_sha256
 
-        if sha256 is None and module.state == "absent":
-            raise SqueezerException(
-                "One of 'file' and 'sha256' is required if 'state' is 'absent'."
-            )
-
         natural_key = {
             "sha256": sha256,
             "relative_path": module.params["relative_path"],
         }
+        if sha256 is None and module.state == "absent":
+            # A relative path is unique within a repository version.
+            del natural_key["sha256"]
         desired_attributes = {}
         defaults = {
             "file": module.params["file"],

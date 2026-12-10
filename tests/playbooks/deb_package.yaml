@@ -93,6 +93,43 @@
         that:
           - "result.changed == true"
 
+    - name: "Upload deb into other repository again"
+      pulp.squeezer.deb_package:
+        file: "{{ deb1_path }}"
+        repository: "test_deb_repository2"
+        state: "present"
+      register: "result"
+    - name: "Verify upload deb into other repository again"
+      ansible.builtin.assert:
+        that:
+          - "result.changed == true"
+
+    - name: "Remove deb from other repository by name"
+      pulp.squeezer.deb_package:
+        package: "geirrodr"
+        version: "1.0"
+        architecture: "armeb"
+        repository: "test_deb_repository2"
+        state: "absent"
+      register: "result"
+    - name: "Verify remove deb from other repository by name"
+      assert:
+        that:
+          - "result.changed == true"
+
+    - name: "Remove deb from other repository by name (2nd try)"
+      pulp.squeezer.deb_package:
+        package: "geirrodr"
+        version: "1.0"
+        architecture: "armeb"
+        repository: "test_deb_repository2"
+        state: "absent"
+      register: "result"
+    - name: "Verify remove deb from other repository by name (2nd try)"
+      assert:
+        that:
+          - "result.changed == false"
+
     - name: "List deb packages in repository"
       pulp.squeezer.deb_package:
         repository: "test_deb_repository"

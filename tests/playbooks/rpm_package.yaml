@@ -93,6 +93,45 @@
         that:
           - "result.changed == true"
 
+    - name: "Upload rpm into other repository again"
+      pulp.squeezer.rpm_package:
+        file: "{{ rpm1_path }}"
+        repository: "test_rpm_repository2"
+        state: "present"
+      register: "result"
+    - name: "Verify upload rpm into other repository again"
+      ansible.builtin.assert:
+        that:
+          - "result.changed == true"
+
+    - name: "Remove rpm from other repository by name"
+      pulp.squeezer.rpm_package:
+        name: "fox"
+        version: "1.1"
+        release: "2"
+        arch: "noarch"
+        repository: "test_rpm_repository2"
+        state: "absent"
+      register: "result"
+    - name: "Verify remove rpm from other repository by name"
+      assert:
+        that:
+          - "result.changed == true"
+
+    - name: "Remove rpm from other repository by name (2nd try)"
+      pulp.squeezer.rpm_package:
+        name: "fox"
+        version: "1.1"
+        release: "2"
+        arch: "noarch"
+        repository: "test_rpm_repository2"
+        state: "absent"
+      register: "result"
+    - name: "Verify remove rpm from other repository by name (2nd try)"
+      assert:
+        that:
+          - "result.changed == false"
+
     - name: "List rpm packages in repository"
       pulp.squeezer.rpm_package:
         repository: "test_rpm_repository"

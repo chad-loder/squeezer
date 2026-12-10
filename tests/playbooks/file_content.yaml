@@ -100,6 +100,40 @@
         that:
           - "result.changed == true"
 
+    - name: "Upload file into other repository again"
+      pulp.squeezer.file_content:
+        relative_path: "data/file1.txt"
+        file: "data/file1.txt"
+        repository: "test_file_repository2"
+        state: "present"
+      register: "result"
+    - name: "Verify upload file into other repository again"
+      assert:
+        that:
+          - "result.changed == true"
+
+    - name: "Remove file from other repository by relative path"
+      pulp.squeezer.file_content:
+        relative_path: "data/file1.txt"
+        repository: "test_file_repository2"
+        state: "absent"
+      register: "result"
+    - name: "Verify remove file from other repository by relative path"
+      assert:
+        that:
+          - "result.changed == true"
+
+    - name: "Remove file from other repository by relative path (2nd try)"
+      pulp.squeezer.file_content:
+        relative_path: "data/file1.txt"
+        repository: "test_file_repository2"
+        state: "absent"
+      register: "result"
+    - name: "Verify remove file from other repository by relative path (2nd try)"
+      assert:
+        that:
+          - "result.changed == false"
+
     - name: "List file content units in repository"
       pulp.squeezer.file_content:
         repository: "test_file_repository"
