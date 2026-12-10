@@ -193,6 +193,54 @@
           - result.changed == true
           - not result.publication
 
+    - name: Publish signed latest version of repository
+      pulp.squeezer.deb_publication:
+        repository: test_deb_repository
+        signing_service: squeezer_deb_signing
+        state: present
+      register: result
+    - name: Verify publish signed latest version of repository
+      assert:
+        that:
+          - result.changed == true
+          - result.publication.signing_service is match("/pulp/api/v3/signing-services/.*/")
+
+    - name: Publish signed latest version of repository (2nd try)
+      pulp.squeezer.deb_publication:
+        repository: test_deb_repository
+        signing_service: squeezer_deb_signing
+        state: present
+      register: result
+    - name: Verify publish signed latest version of repository (2nd try)
+      assert:
+        that:
+          - result.changed == false
+
+    - name: Refuse to sign a verbatim publication
+      pulp.squeezer.deb_publication:
+        repository: test_deb_repository
+        mode: verbatim
+        signing_service: squeezer_deb_signing
+        state: present
+      register: result
+      ignore_errors: true
+    - name: Verify refuse to sign a verbatim publication
+      assert:
+        that:
+          - result.failed
+          - result.msg == "Verbatim publications cannot be signed."
+
+    - name: Delete signed publication of latest version of repository
+      pulp.squeezer.deb_publication:
+        repository: test_deb_repository
+        state: absent
+      register: result
+    - name: Verify delete signed publication of latest version of repository
+      assert:
+        that:
+          - result.changed == true
+          - not result.publication
+
 - hosts: localhost
   gather_facts: false
   vars_files:

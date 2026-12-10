@@ -26,6 +26,14 @@ options:
       - Mode to use when publishing.
     type: str
     choices: ["structured", "simple", "simple_and_structured", "verbatim"]
+  signing_service:
+    description:
+      - Name of the signing service that signs the release files.
+      - It must be an C(AptReleaseSigningService).
+      - Verbatim publications cannot be signed.
+    type: str
+    required: false
+    version_added: "0.5.0"
 extends_documentation_fragment:
   - pulp.squeezer.pulp.entity_state
   - pulp.squeezer.pulp
@@ -50,6 +58,15 @@ EXAMPLES = r"""
     username: admin
     password: password
     repository: my_deb_repo
+    state: present
+
+- name: Create a signed deb publication
+  pulp.squeezer.deb_publication:
+    pulp_url: https://pulp.example.org
+    username: admin
+    password: password
+    repository: my_deb_repo
+    signing_service: my_release_signing_service
     state: present
 
 - name: Delete a deb publication
@@ -78,8 +95,16 @@ import traceback
 from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
     GLUE_DEB_VERSION_SPEC,
     PulpEntityAnsibleModule,
+    SqueezerException,
     assert_version,
 )
+
+try:
+    from pulp_glue.core.context import PulpSigningServiceContext
+
+    PULP_GLUE_IMPORT_ERR = None
+except ImportError:
+    PULP_GLUE_IMPORT_ERR = traceback.format_exc()
 
 try:
     from pulp_glue.deb import __version__ as pulp_glue_deb_version
@@ -101,13 +126,17 @@ def main():
         context_class=PulpAptPublicationContext,
         entity_singular="publication",
         entity_plural="publications",
-        import_errors=[("pulp-glue-deb", PULP_GLUE_DEB_IMPORT_ERR)],
+        import_errors=[
+            ("pulp-glue", PULP_GLUE_IMPORT_ERR),
+            ("pulp-glue-deb", PULP_GLUE_DEB_IMPORT_ERR),
+        ],
         argument_spec={
             "repository": {},
             "version": {"type": "int"},
             "mode": {
                 "choices": ["structured", "simple", "simple_and_structured", "verbatim"],
             },
+            "signing_service": {},
         },
         required_if=(
             ["state", "present", ["repository"]],
@@ -128,6 +157,15 @@ def main():
                     "simple": "simple" in mode,
                     "structured": "structured" in mode,
                 }
+
+        signing_service_name = module.params["signing_service"]
+        if signing_service_name is not None:
+            if mode == "verbatim":
+                raise SqueezerException("Verbatim publications cannot be signed.")
+            signing_service_ctx = PulpSigningServiceContext(
+                module.pulp_ctx, entity={"name": signing_service_name}
+            )
+            desired_attributes["signing_service"] = signing_service_ctx.pulp_href
 
         if repository_name:
             repository_ctx = PulpAptRepositoryContext(
