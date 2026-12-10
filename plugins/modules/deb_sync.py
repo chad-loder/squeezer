@@ -29,6 +29,7 @@ options:
     required: false
     default: false
 extends_documentation_fragment:
+  - pulp.squeezer.pulp.sync
   - pulp.squeezer.pulp
 author:
   - Matthias Dellweg (@mdellweg)
@@ -64,6 +65,11 @@ RETURN = r"""
     description: Repository version after synching
     type: dict
     returned: always
+  task:
+    description: Href of the dispatched sync task
+    type: str
+    returned: when I(background) is set, except in check mode
+    version_added: "0.5.0"
 """
 
 
@@ -71,7 +77,7 @@ import traceback
 
 from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
     GLUE_DEB_VERSION_SPEC,
-    PulpAnsibleModule,
+    PulpSyncAnsibleModule,
     SqueezerException,
     assert_version,
 )
@@ -87,7 +93,7 @@ except ImportError:
 
 
 def main():
-    with PulpAnsibleModule(
+    with PulpSyncAnsibleModule(
         import_errors=[("pulp-glue-deb", PULP_GLUE_DEB_IMPORT_ERR)],
         argument_spec={
             "remote": {"required": False},
@@ -113,22 +119,7 @@ def main():
             payload["remote"] = remote_ctx
 
         payload["mirror"] = module.params["mirror"]
-        repository_version = repository["latest_version_href"]
-        # In check_mode, assume nothing changed
-        if not module.check_mode:
-            old_repository_version = repository_version
-            sync_result = repository_ctx.sync(body=payload)
-
-            if "content_summary" in sync_result:
-                # Looks like a repository version.
-                repository_version = sync_result["pulp_href"]
-            elif sync_result["created_resources"]:
-                # Assume it's a task.
-                repository_version = sync_result["created_resources"][0]
-            if old_repository_version != repository_version:
-                module.set_changed()
-
-        module.set_result("repository_version", repository_version)
+        module.sync(repository_ctx, payload)
 
 
 if __name__ == "__main__":

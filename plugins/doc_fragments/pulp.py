@@ -87,6 +87,17 @@ options:
       - present
 """
 
+    SYNC = r"""
+options:
+  background:
+    description:
+      - Dispatch the sync task and return without waiting for it to finish.
+      - The module then reports C(changed=true), returns the task href as C(task),
+        and returns the repository version from before the sync.
+    type: bool
+    default: false
+    version_added: "0.5.0"
+"""
     REPOSITORY = r"""
 options:
   retain_repo_versions:

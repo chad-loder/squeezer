@@ -159,6 +159,47 @@ class PulpAnsibleModule(AnsibleModule):
         self._diff_states.append(value)
 
 
+class PulpSyncAnsibleModule(PulpAnsibleModule):
+    def __init__(self, **kwargs):
+        argument_spec = {"background": {"type": "bool", "default": False}}
+        argument_spec.update(kwargs.pop("argument_spec", {}))
+        super().__init__(argument_spec=argument_spec, **kwargs)
+
+    def sync(self, repository_ctx, payload):
+        """
+        Sync the repository and report its repository version, or only dispatch the sync
+        task with `background`.
+        """
+        repository_version = repository_ctx.entity["latest_version_href"]
+        if self.params["background"]:
+            # Dispatching a task is always a change.
+            self.set_changed()
+        # In check_mode, assume the sync itself changes nothing
+        if not self.check_mode:
+            if self.params["background"]:
+                task = repository_ctx.call(
+                    "sync",
+                    non_blocking=True,
+                    parameters={repository_ctx.HREF: repository_ctx.pulp_href},
+                    body=payload,
+                )
+                self.set_result("task", task["pulp_href"])
+            else:
+                old_repository_version = repository_version
+                sync_result = repository_ctx.sync(body=payload)
+
+                if "content_summary" in sync_result:
+                    # Looks like a repository version.
+                    repository_version = sync_result["pulp_href"]
+                elif sync_result["created_resources"]:
+                    # Assume it's a task.
+                    repository_version = sync_result["created_resources"][0]
+                if old_repository_version != repository_version:
+                    self.set_changed()
+
+        self.set_result("repository_version", repository_version)
+
+
 class PulpEntityAnsibleModule(PulpAnsibleModule):
     def __init__(self, context_class, entity_singular, entity_plural, **kwargs):
         argument_spec = {
