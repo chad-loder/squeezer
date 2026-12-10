@@ -19,6 +19,8 @@
       <<: *pulp_connection_details
     pulp.squeezer.x509_cert_guard:
       <<: *pulp_connection_details
+    pulp.squeezer.status:
+      <<: *pulp_connection_details
   tasks:
     - name: Make repository absent
       pulp.squeezer.python_repository:
@@ -75,6 +77,13 @@
   module_defaults:
     <<: *pulp_module_defaults
   tasks:
+    - name: Read server versions
+      pulp.squeezer.status: {}
+      register: status_result
+    - name: Record whether distributions can serve a repository version
+      ansible.builtin.set_fact:
+        version_supported: "{{ (status_result.status.versions | items2dict(key_name='component', value_name='version')).python is version('3.21', '>=') }}"
+
     - name: Retrieve publication of repository
       pulp.squeezer.python_publication:
         repository: test_python_repository
@@ -288,7 +297,9 @@
         version: 1
         state: present
       register: result
+      when: version_supported
     - name: Verify distribute specific version of repository
+      when: version_supported
       ansible.builtin.assert:
         that:
           - result.changed == true
@@ -306,7 +317,9 @@
         version: 1
         state: present
       register: result
+      when: version_supported
     - name: Verify distribute specific version of repository (2nd try)
+      when: version_supported
       ansible.builtin.assert:
         that:
           - result.changed == false

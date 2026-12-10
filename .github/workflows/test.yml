@@ -19,10 +19,12 @@ jobs:
         include:
           - python: "3.12"
             ansible: "stable-2.20"
-            lower_bounds: true
-            image_tag: "latest"
+            # The oldest pulpcore that pulp-glue 0.41 supports.
+            image_tag: "3.49"
           - python: "3.13"
             ansible: "stable-2.21"
+            lower_bounds: true
+            image_tag: "latest"
           - python: "3.14"
             ansible: "stable-2.22"
             image_tag: "nightly"

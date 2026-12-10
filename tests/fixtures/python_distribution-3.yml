@@ -27,48 +27,48 @@
                     "message": "OK"
                 },
                 "headers": {
-                    "Date": [
-                        "Wed, 09 Dec 2026 21:32:27 GMT"
+                    "Server": [
+                        "nginx/1.26.3"
+                    ],
+                    "Correlation-ID": [
+                        "e8128ce039d84426887f0dc8810d1f70"
+                    ],
+                    "X-Frame-Options": [
+                        "DENY"
                     ],
                     "Cross-Origin-Opener-Policy": [
                         "same-origin"
                     ],
-                    "Content-Type": [
-                        "application/json"
+                    "Referrer-Policy": [
+                        "same-origin"
                     ],
-                    "Server": [
-                        "nginx/1.26.3"
-                    ],
-                    "Access-Control-Expose-Headers": [
-                        "Correlation-ID"
-                    ],
-                    "Vary": [
-                        "Accept"
-                    ],
-                    "Correlation-ID": [
-                        "2a8571c68d7d4eeca391066dd3ed08c0"
-                    ],
-                    "Content-Length": [
-                        "890"
+                    "Date": [
+                        "Thu, 10 Dec 2026 00:39:18 GMT"
                     ],
                     "Connection": [
                         "keep-alive"
                     ],
-                    "Referrer-Policy": [
-                        "same-origin"
+                    "Content-Length": [
+                        "890"
+                    ],
+                    "Access-Control-Expose-Headers": [
+                        "Correlation-ID"
+                    ],
+                    "Content-Type": [
+                        "application/json"
+                    ],
+                    "Vary": [
+                        "Accept"
                     ],
                     "X-Content-Type-Options": [
                         "nosniff"
                     ],
                     "Allow": [
                         "GET, POST, HEAD, OPTIONS"
-                    ],
-                    "X-Frame-Options": [
-                        "DENY"
                     ]
                 },
                 "body": {
-                    "string": "{\"count\":1,\"next\":null,\"previous\":null,\"results\":[{\"pulp_href\":\"/pulp/api/v3/distributions/python/pypi/01a25cb8-cce8-776f-9ef3-88d42da6d4a0/\",\"prn\":\"prn:python.pythondistribution:01a25cb8-cce8-776f-9ef3-88d42da6d4a0\",\"pulp_created\":\"2026-12-09T21:32:24.680527Z\",\"pulp_last_updated\":\"2026-12-09T21:32:24.680533Z\",\"base_path\":\"test_python_base_path\",\"base_url\":\"https://ec69e0b4c83b/pypi/test_python_base_path/\",\"content_guard\":\"/pulp/api/v3/contentguards/certguard/x509/01a25cb8-c50f-77e9-8579-002e6b226cd2/\",\"content_guard_prn\":\"prn:certguard.x509certguard:01a25cb8-c50f-77e9-8579-002e6b226cd2\",\"no_content_change_since\":\"2026-12-09T21:32:24.680533Z\",\"hidden\":false,\"pulp_labels\":{},\"name\":\"test_python_distribution\",\"repository\":null,\"repository_version\":null,\"publication\":\"/pulp/api/v3/publications/python/pypi/01a25cb8-bd58-7016-9d32-53755a13d012/\",\"allow_uploads\":true,\"remote\":null}]}"
+                    "string": "{\"count\":1,\"next\":null,\"previous\":null,\"results\":[{\"pulp_href\":\"/pulp/api/v3/distributions/python/pypi/01a25d63-e142-72d5-829c-4dcac2ceb6a0/\",\"prn\":\"prn:python.pythondistribution:01a25d63-e142-72d5-829c-4dcac2ceb6a0\",\"pulp_created\":\"2026-12-10T00:39:16.547774Z\",\"pulp_last_updated\":\"2026-12-10T00:39:16.547784Z\",\"base_path\":\"test_python_base_path\",\"base_url\":\"https://ec69e0b4c83b/pypi/test_python_base_path/\",\"content_guard\":\"/pulp/api/v3/contentguards/certguard/x509/01a25ce6-ddd0-748c-975a-686ccab3cd80/\",\"content_guard_prn\":\"prn:certguard.x509certguard:01a25ce6-ddd0-748c-975a-686ccab3cd80\",\"no_content_change_since\":\"2026-12-10T00:39:16.547784Z\",\"hidden\":false,\"pulp_labels\":{},\"name\":\"test_python_distribution\",\"repository\":null,\"repository_version\":null,\"publication\":\"/pulp/api/v3/publications/python/pypi/01a25d63-ce61-7200-8956-85fae6c50fa9/\",\"allow_uploads\":true,\"remote\":null}]}"
                 }
             }
         }

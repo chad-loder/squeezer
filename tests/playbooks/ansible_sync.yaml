@@ -16,22 +16,22 @@
   tasks:
     - name: Make repository absent
       pulp.squeezer.ansible_repository:
-        name: test_ansible_repository
+        name: test_ansible_sync_repository
         state: absent
     - name: Make repository present
       pulp.squeezer.ansible_repository:
-        name: test_ansible_repository
+        name: test_ansible_sync_repository
         state: present
     - name: Make role remote present
       pulp.squeezer.ansible_remote:
-        name: test_ansible_role_remote
+        name: test_ansible_sync_role_remote
         content_type: role
         url: "https://galaxy.ansible.com/api/v1/roles/?owner__username=ansible"
         state: present
     - name: Make collection remote present
       pulp.squeezer.ansible_remote:
         content_type: collection
-        name: test_ansible_collection_remote
+        name: test_ansible_sync_collection_remote
         url: "https://galaxy.ansible.com/"
         collections:
           - pulp.squeezer
@@ -51,8 +51,8 @@
     - name: Sync role remote into repository
       pulp.squeezer.ansible_sync:
         content_type: role
-        remote: test_ansible_role_remote
-        repository: test_ansible_repository
+        remote: test_ansible_sync_role_remote
+        repository: test_ansible_sync_repository
       register: result
     - name: Verify sync role remote into repository
       assert:
@@ -64,8 +64,8 @@
     - name: Sync role remote into repository (2nd try)
       pulp.squeezer.ansible_sync:
         content_type: role
-        remote: test_ansible_role_remote
-        repository: test_ansible_repository
+        remote: test_ansible_sync_role_remote
+        repository: test_ansible_sync_repository
       register: result
     - name: Verify sync role remote into repository (2nd try)
       assert:
@@ -75,7 +75,7 @@
 
     - name: Dump repository
       pulp.squeezer.ansible_repository:
-        name: test_ansible_repository
+        name: test_ansible_sync_repository
       register: result
     - name: Verify repository_version in repository
       assert:
@@ -85,8 +85,8 @@
     - name: Sync collection remote into repository
       pulp.squeezer.ansible_sync:
         content_type: collection
-        remote: test_ansible_collection_remote
-        repository: test_ansible_repository
+        remote: test_ansible_sync_collection_remote
+        repository: test_ansible_sync_repository
       register: result
     - name: Verify sync collection remote into repository
       assert:
@@ -98,8 +98,8 @@
     - name: Sync collection remote into repository (2nd try)
       pulp.squeezer.ansible_sync:
         content_type: collection
-        remote: test_ansible_collection_remote
-        repository: test_ansible_repository
+        remote: test_ansible_sync_collection_remote
+        repository: test_ansible_sync_repository
       register: result
     - name: Verify sync collection remote into repository (2nd try)
       assert:
@@ -116,15 +116,15 @@
   tasks:
     - name: Make repository absent
       pulp.squeezer.ansible_repository:
-        name: test_ansible_repository
+        name: test_ansible_sync_repository
         state: absent
     - name: Make role remote absent
       pulp.squeezer.ansible_remote:
-        name: test_ansible_role_remote
+        name: test_ansible_sync_role_remote
         state: absent
     - name: Make collection remote absent
       pulp.squeezer.ansible_remote:
         content_type: collection
-        name: test_ansible_collection_remote
+        name: test_ansible_sync_collection_remote
         state: absent
 ...
