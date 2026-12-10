@@ -24,8 +24,16 @@ options:
   publication:
     description:
       - Href of the publication to be served
+      - Mutually exclusive with I(repository).
     type: str
     required: false
+  repository:
+    description:
+      - Name of the repository whose latest publication is served
+      - Mutually exclusive with I(publication).
+    type: str
+    required: false
+    version_added: "0.5.0"
   content_guard:
     description:
       - Name of the content guard for the served content
@@ -58,6 +66,16 @@ EXAMPLES = r"""
     name: new_deb_distribution
     base_path: new/deb/dist
     publication: /pub/api/v3/publications/deb/deb/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa/
+    state: present
+
+- name: Serve the latest publication of a repository
+  pulp.squeezer.deb_distribution:
+    pulp_url: https://pulp.example.org
+    username: admin
+    password: password
+    name: new_deb_distribution
+    base_path: new/deb/dist
+    repository: new_deb_repository
     state: present
 
 - name: Delete a deb distribution
@@ -97,10 +115,17 @@ except ImportError:
     PULP_GLUE_IMPORT_ERR = traceback.format_exc()
 
 try:
+    from pulp_glue.common.context import PulpDistributionContext
     from pulp_glue.deb import __version__ as pulp_glue_deb_version
-    from pulp_glue.deb.context import PulpAptDistributionContext
+    from pulp_glue.deb.context import PulpAptDistributionContext as _PulpAptDistributionContext
+    from pulp_glue.deb.context import PulpAptRepositoryContext
 
     assert_version(GLUE_DEB_VERSION_SPEC, pulp_glue_deb_version, "pulp-glue-deb")
+
+    class PulpAptDistributionContext(_PulpAptDistributionContext):
+        # pulp-glue-deb does not declare these, so "" would reach Pulp and never converge.
+        NULLABLES = PulpDistributionContext.NULLABLES
+
     PULP_GLUE_DEB_IMPORT_ERR = None
 except ImportError:
     PULP_GLUE_DEB_IMPORT_ERR = traceback.format_exc()
@@ -120,14 +145,17 @@ def main():
             "name": {},
             "base_path": {},
             "publication": {},
+            "repository": {},
             "content_guard": {},
         },
         required_if=[
             ("state", "present", ["name", "base_path"]),
             ("state", "absent", ["name"]),
         ],
+        mutually_exclusive=[("publication", "repository")],
     ) as module:
         content_guard_name = module.params["content_guard"]
+        repository_name = module.params["repository"]
 
         natural_key = {"name": module.params["name"]}
         desired_attributes = {
@@ -135,6 +163,21 @@ def main():
             for key in ["base_path", "publication"]
             if module.params[key] is not None
         }
+
+        if repository_name is not None:
+            if repository_name:
+                repository_ctx = PulpAptRepositoryContext(
+                    module.pulp_ctx, entity={"name": repository_name}
+                )
+                desired_attributes["repository"] = repository_ctx.pulp_href
+            else:
+                desired_attributes["repository"] = ""
+
+        # A distribution serves either a repository or a publication.
+        if desired_attributes.get("repository"):
+            desired_attributes["publication"] = ""
+        elif desired_attributes.get("publication"):
+            desired_attributes["repository"] = ""
 
         if content_guard_name is not None:
             if content_guard_name:
