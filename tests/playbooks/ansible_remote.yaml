@@ -9,6 +9,8 @@
       username: "{{ pulp_username }}"
       password: "{{ pulp_password }}"
       validate_certs: "{{ pulp_validate_certs | default(true) }}"
+    pulp.squeezer.status:
+      <<: *pulp_connection_details
   tasks:
     - name: Make remote absent
       pulp.squeezer.ansible_remote:
@@ -31,6 +33,13 @@
   module_defaults:
     <<: *pulp_module_defaults
   tasks:
+    - name: Read server versions
+      pulp.squeezer.status: {}
+      register: status_result
+    - name: Record whether collection remotes can limit synced versions
+      ansible.builtin.set_fact:
+        highest_versions_supported: "{{ (status_result.status.versions | items2dict(key_name='component', value_name='version')).ansible is version('0.30', '>=') }}"
+
     #########################
     # Tests for role remote #
     #########################
@@ -219,6 +228,54 @@
         that:
           - result.changed == false
 
+    - name: Pin collection versions
+      pulp.squeezer.ansible_remote:
+        name: test_ansible_collection_remote
+        url: "https://galaxy-dev.ansible.com/"
+        requirements_file: &pinned_requirements |
+          collections:
+            - name: pulp.squeezer
+              version: ">=0.4.0,<0.5.0"
+        sync_highest_versions: "{{ 1 if highest_versions_supported else omit }}"
+        state: present
+      register: result
+    - name: Verify pin collection versions
+      assert:
+        that:
+          - result.changed == true
+          - result.remote.requirements_file == pinned_requirements | trim
+          - (not highest_versions_supported) or result.remote.sync_highest_versions == 1
+          - "'collections' not in result.remote"
+      vars:
+        pinned_requirements: *pinned_requirements
+
+    - name: Pin collection versions (2nd try)
+      pulp.squeezer.ansible_remote:
+        name: test_ansible_collection_remote
+        url: "https://galaxy-dev.ansible.com/"
+        requirements_file: *pinned_requirements
+        sync_highest_versions: "{{ 1 if highest_versions_supported else omit }}"
+        state: present
+      register: result
+    - name: Verify pin collection versions (2nd try)
+      assert:
+        that:
+          - result.changed == false
+
+    - name: Unpin collection versions
+      pulp.squeezer.ansible_remote:
+        name: test_ansible_collection_remote
+        url: "https://galaxy-dev.ansible.com/"
+        collections:
+          - pulp.squeezer
+        state: present
+      register: result
+    - name: Verify unpin collection versions
+      assert:
+        that:
+          - result.changed == true
+          - result.remote.collections == ["pulp.squeezer"]
+
     - name: List collection remotes
       pulp.squeezer.ansible_remote:
         content_type: collection
@@ -244,6 +301,30 @@
           - result.remote.policy == "immediate"
           - result.remote.proxy_url == "http://proxy.int:3128"
           - result.remote.tls_validation == false
+
+    - name: Remove requirements from collection remote
+      pulp.squeezer.ansible_remote:
+        name: test_ansible_collection_remote
+        requirements_file: ""
+        state: present
+      register: result
+    - name: Verify remove requirements from collection remote
+      assert:
+        that:
+          - result.changed == true
+          - result.remote.requirements_file == ""
+          - "'collections' not in result.remote"
+
+    - name: Remove requirements from collection remote (2nd try)
+      pulp.squeezer.ansible_remote:
+        name: test_ansible_collection_remote
+        requirements_file: ""
+        state: present
+      register: result
+    - name: Verify remove requirements from collection remote (2nd try)
+      assert:
+        that:
+          - result.changed == false
 
     - name: Delete collection remote
       pulp.squeezer.ansible_remote:

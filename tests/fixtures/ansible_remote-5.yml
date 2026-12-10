@@ -4,7 +4,7 @@
         {
             "request": {
                 "method": "GET",
-                "uri": "http://pulp.example.org/pulp/api/v3/remotes/ansible/role/?name=test_ansible_role_remote&offset=0&limit=1",
+                "uri": "http://pulp.example.org/pulp/api/v3/remotes/ansible/role/?offset=0&limit=1000",
                 "body": null,
                 "headers": {
                     "User-Agent": [
@@ -27,48 +27,48 @@
                     "message": "OK"
                 },
                 "headers": {
-                    "Date": [
-                        "Wed, 09 Dec 2026 21:26:40 GMT"
+                    "Vary": [
+                        "Accept"
                     ],
                     "Connection": [
                         "keep-alive"
                     ],
-                    "Content-Type": [
-                        "application/json"
-                    ],
-                    "Access-Control-Expose-Headers": [
-                        "Correlation-ID"
-                    ],
-                    "Vary": [
-                        "Accept"
-                    ],
-                    "Allow": [
-                        "GET, POST, HEAD, OPTIONS"
-                    ],
-                    "Cross-Origin-Opener-Policy": [
-                        "same-origin"
-                    ],
-                    "Content-Length": [
-                        "921"
+                    "X-Frame-Options": [
+                        "DENY"
                     ],
                     "Referrer-Policy": [
                         "same-origin"
                     ],
-                    "Correlation-ID": [
-                        "24ed27813e36445cbd46882a444fd4bd"
+                    "Content-Type": [
+                        "application/json"
+                    ],
+                    "Allow": [
+                        "GET, POST, HEAD, OPTIONS"
                     ],
                     "X-Content-Type-Options": [
                         "nosniff"
                     ],
-                    "X-Frame-Options": [
-                        "DENY"
-                    ],
                     "Server": [
                         "nginx/1.26.3"
+                    ],
+                    "Date": [
+                        "Thu, 10 Dec 2026 00:50:42 GMT"
+                    ],
+                    "Content-Length": [
+                        "2627"
+                    ],
+                    "Access-Control-Expose-Headers": [
+                        "Correlation-ID"
+                    ],
+                    "Cross-Origin-Opener-Policy": [
+                        "same-origin"
+                    ],
+                    "Correlation-ID": [
+                        "dfff691ff84c4713841a08c088228b5e"
                     ]
                 },
                 "body": {
-                    "string": "{\"count\":1,\"next\":null,\"previous\":null,\"results\":[{\"pulp_href\":\"/pulp/api/v3/remotes/ansible/role/01a25cb3-811c-7137-95b0-0e479b73ec16/\",\"prn\":\"prn:ansible.roleremote:01a25cb3-811c-7137-95b0-0e479b73ec16\",\"pulp_created\":\"2026-12-09T21:26:37.597120Z\",\"pulp_last_updated\":\"2026-12-09T21:26:38.932268Z\",\"name\":\"test_ansible_role_remote\",\"url\":\"https://galaxy.ansible.com/api/v1/roles/?namespace__name=pulp\",\"pulp_labels\":{},\"policy\":\"immediate\",\"hidden_fields\":[{\"name\":\"client_key\",\"is_set\":false},{\"name\":\"proxy_username\",\"is_set\":false},{\"name\":\"proxy_password\",\"is_set\":false},{\"name\":\"username\",\"is_set\":false},{\"name\":\"password\",\"is_set\":false}],\"ca_cert\":null,\"client_cert\":null,\"tls_validation\":false,\"proxy_url\":\"http://proxy.int:3128\",\"max_retries\":null,\"total_timeout\":null,\"connect_timeout\":null,\"sock_connect_timeout\":null,\"sock_read_timeout\":null,\"headers\":null,\"download_concurrency\":null,\"rate_limit\":null}]}"
+                    "string": "{\"count\":3,\"next\":null,\"previous\":null,\"results\":[{\"pulp_href\":\"/pulp/api/v3/remotes/ansible/role/01a25d6e-4dd2-772f-b889-256bbdbf5650/\",\"prn\":\"prn:ansible.roleremote:01a25d6e-4dd2-772f-b889-256bbdbf5650\",\"pulp_created\":\"2026-12-10T00:50:39.698242Z\",\"pulp_last_updated\":\"2026-12-10T00:50:41.048797Z\",\"name\":\"test_ansible_role_remote\",\"url\":\"https://galaxy.ansible.com/api/v1/roles/?namespace__name=pulp\",\"pulp_labels\":{},\"policy\":\"immediate\",\"hidden_fields\":[{\"name\":\"client_key\",\"is_set\":false},{\"name\":\"proxy_username\",\"is_set\":false},{\"name\":\"proxy_password\",\"is_set\":false},{\"name\":\"username\",\"is_set\":false},{\"name\":\"password\",\"is_set\":false}],\"ca_cert\":null,\"client_cert\":null,\"tls_validation\":false,\"proxy_url\":\"http://proxy.int:3128\",\"max_retries\":null,\"total_timeout\":null,\"connect_timeout\":null,\"sock_connect_timeout\":null,\"sock_read_timeout\":null,\"headers\":null,\"download_concurrency\":null,\"rate_limit\":null},{\"pulp_href\":\"/pulp/api/v3/remotes/ansible/role/01a25d65-3003-706e-8889-6e1ae7aabc17/\",\"prn\":\"prn:ansible.roleremote:01a25d65-3003-706e-8889-6e1ae7aabc17\",\"pulp_created\":\"2026-12-10T00:40:42.243993Z\",\"pulp_last_updated\":\"2026-12-10T00:40:42.244002Z\",\"name\":\"test_ansible_sync_role_remote\",\"url\":\"https://galaxy.ansible.com/api/v1/roles/?owner__username=ansible\",\"pulp_labels\":{},\"policy\":\"immediate\",\"hidden_fields\":[{\"name\":\"client_key\",\"is_set\":false},{\"name\":\"proxy_username\",\"is_set\":false},{\"name\":\"proxy_password\",\"is_set\":false},{\"name\":\"username\",\"is_set\":false},{\"name\":\"password\",\"is_set\":false}],\"ca_cert\":null,\"client_cert\":null,\"tls_validation\":true,\"proxy_url\":null,\"max_retries\":null,\"total_timeout\":null,\"connect_timeout\":null,\"sock_connect_timeout\":null,\"sock_read_timeout\":null,\"headers\":null,\"download_concurrency\":null,\"rate_limit\":null},{\"pulp_href\":\"/pulp/api/v3/remotes/ansible/role/01a25cb3-327b-77c4-ba78-5d2c797760b2/\",\"prn\":\"prn:ansible.roleremote:01a25cb3-327b-77c4-ba78-5d2c797760b2\",\"pulp_created\":\"2026-12-09T21:26:17.468114Z\",\"pulp_last_updated\":\"2026-12-09T21:26:17.468122Z\",\"name\":\"test_ansible_remote\",\"url\":\"https://galaxy.ansible.com/api/v1/roles/?owner__username=ansible\",\"pulp_labels\":{},\"policy\":\"immediate\",\"hidden_fields\":[{\"name\":\"client_key\",\"is_set\":false},{\"name\":\"proxy_username\",\"is_set\":false},{\"name\":\"proxy_password\",\"is_set\":false},{\"name\":\"username\",\"is_set\":false},{\"name\":\"password\",\"is_set\":false}],\"ca_cert\":null,\"client_cert\":null,\"tls_validation\":true,\"proxy_url\":null,\"max_retries\":null,\"total_timeout\":null,\"connect_timeout\":null,\"sock_connect_timeout\":null,\"sock_read_timeout\":null,\"headers\":null,\"download_concurrency\":null,\"rate_limit\":null}]}"
                 }
             }
         }
