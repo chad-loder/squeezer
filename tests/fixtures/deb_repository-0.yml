@@ -27,47 +27,26 @@
                     "message": "OK"
                 },
                 "headers": {
-                    "Content-Length": [
-                        "6431404"
-                    ],
-                    "Access-Control-Expose-Headers": [
-                        "Correlation-ID"
-                    ],
-                    "Content-Type": [
-                        "application/json"
-                    ],
-                    "Referrer-Policy": [
-                        "same-origin"
-                    ],
-                    "Correlation-ID": [
-                        "ca5fda08d4e8435eabcc7b19e6e38e26"
-                    ],
-                    "X-Frame-Options": [
-                        "DENY"
-                    ],
-                    "Content-Disposition": [
-                        "inline; filename=\"Pulp 3 API.json\""
-                    ],
-                    "Age": [
-                        "237"
-                    ],
-                    "Cross-Origin-Opener-Policy": [
-                        "same-origin"
+                    "Vary": [
+                        "Accept"
                     ],
                     "X-Content-Type-Options": [
                         "nosniff"
                     ],
-                    "Cache-Control": [
-                        "max-age=8640000"
-                    ],
-                    "Vary": [
-                        "Accept"
-                    ],
                     "Date": [
-                        "Wed, 09 Dec 2026 21:30:05 GMT"
+                        "Thu, 10 Dec 2026 00:47:34 GMT"
                     ],
-                    "Server": [
-                        "nginx/1.26.3"
+                    "Age": [
+                        "12086"
+                    ],
+                    "X-Frame-Options": [
+                        "DENY"
+                    ],
+                    "Correlation-ID": [
+                        "4ae0f0f8c4484f1885c47f8c264bfbf2"
+                    ],
+                    "Referrer-Policy": [
+                        "same-origin"
                     ],
                     "Connection": [
                         "keep-alive"
@@ -75,8 +54,29 @@
                     "Allow": [
                         "GET, HEAD, OPTIONS"
                     ],
+                    "Access-Control-Expose-Headers": [
+                        "Correlation-ID"
+                    ],
+                    "Content-Type": [
+                        "application/json"
+                    ],
+                    "Server": [
+                        "nginx/1.26.3"
+                    ],
+                    "Cache-Control": [
+                        "max-age=8640000"
+                    ],
+                    "Cross-Origin-Opener-Policy": [
+                        "same-origin"
+                    ],
+                    "Content-Disposition": [
+                        "inline; filename=\"Pulp 3 API.json\""
+                    ],
                     "Expires": [
                         "Fri, 19 Mar 2027 21:26:08 GMT"
+                    ],
+                    "Content-Length": [
+                        "6431404"
                     ]
                 },
                 "body": {
@@ -87,7 +87,7 @@
         {
             "request": {
                 "method": "GET",
-                "uri": "http://pulp.example.org/pulp/api/v3/remotes/deb/apt/?name=test_deb_remote&offset=0&limit=1",
+                "uri": "http://pulp.example.org/pulp/api/v3/status/",
                 "body": null,
                 "headers": {
                     "User-Agent": [
@@ -103,7 +103,7 @@
                         "keep-alive"
                     ],
                     "Correlation-Id": [
-                        "ca5fda08d4e8435eabcc7b19e6e38e26"
+                        "4ae0f0f8c4484f1885c47f8c264bfbf2"
                     ]
                 }
             },
@@ -113,8 +113,26 @@
                     "message": "OK"
                 },
                 "headers": {
-                    "Content-Length": [
-                        "1092"
+                    "Vary": [
+                        "Accept"
+                    ],
+                    "Date": [
+                        "Thu, 10 Dec 2026 00:47:34 GMT"
+                    ],
+                    "Correlation-ID": [
+                        "4ae0f0f8c4484f1885c47f8c264bfbf2"
+                    ],
+                    "X-Frame-Options": [
+                        "DENY"
+                    ],
+                    "Referrer-Policy": [
+                        "same-origin"
+                    ],
+                    "Connection": [
+                        "keep-alive"
+                    ],
+                    "Allow": [
+                        "GET, HEAD, OPTIONS"
                     ],
                     "Access-Control-Expose-Headers": [
                         "Correlation-ID"
@@ -122,14 +140,8 @@
                     "Content-Type": [
                         "application/json"
                     ],
-                    "Referrer-Policy": [
-                        "same-origin"
-                    ],
-                    "Correlation-ID": [
-                        "ca5fda08d4e8435eabcc7b19e6e38e26"
-                    ],
-                    "X-Frame-Options": [
-                        "DENY"
+                    "Server": [
+                        "nginx/1.26.3"
                     ],
                     "Cross-Origin-Opener-Policy": [
                         "same-origin"
@@ -137,24 +149,12 @@
                     "X-Content-Type-Options": [
                         "nosniff"
                     ],
-                    "Vary": [
-                        "Accept"
-                    ],
-                    "Date": [
-                        "Wed, 09 Dec 2026 21:30:05 GMT"
-                    ],
-                    "Server": [
-                        "nginx/1.26.3"
-                    ],
-                    "Connection": [
-                        "keep-alive"
-                    ],
-                    "Allow": [
-                        "GET, POST, HEAD, OPTIONS"
+                    "Content-Length": [
+                        "3561"
                     ]
                 },
                 "body": {
-                    "string": "{\"count\":1,\"next\":null,\"previous\":null,\"results\":[{\"pulp_href\":\"/pulp/api/v3/remotes/deb/apt/01a25cb6-a9ab-705c-98f2-38fd8c8fb916/\",\"prn\":\"prn:deb.aptremote:01a25cb6-a9ab-705c-98f2-38fd8c8fb916\",\"pulp_created\":\"2026-12-09T21:30:04.587850Z\",\"pulp_last_updated\":\"2026-12-09T21:30:04.587857Z\",\"name\":\"test_deb_remote\",\"url\":\"https://fixtures.pulpproject.org/debian/\",\"pulp_labels\":{},\"policy\":\"immediate\",\"hidden_fields\":[{\"name\":\"client_key\",\"is_set\":false},{\"name\":\"proxy_username\",\"is_set\":false},{\"name\":\"proxy_password\",\"is_set\":false},{\"name\":\"username\",\"is_set\":false},{\"name\":\"password\",\"is_set\":false}],\"ca_cert\":null,\"client_cert\":null,\"tls_validation\":true,\"proxy_url\":null,\"max_retries\":null,\"total_timeout\":null,\"connect_timeout\":null,\"sock_connect_timeout\":null,\"sock_read_timeout\":null,\"headers\":null,\"download_concurrency\":null,\"rate_limit\":null,\"distributions\":\"ragnarok\",\"components\":\"jotunheimr\",\"architectures\":\"ppc64\",\"sync_sources\":false,\"sync_udebs\":false,\"sync_installer\":false,\"gpgkey\":null,\"ignore_missing_package_indices\":false,\"excluded_package_metadata_fields\":[]}]}"
+                    "string": "{\"versions\":[{\"component\":\"core\",\"version\":\"3.125.2\",\"package\":\"pulpcore\",\"module\":\"pulpcore.app\",\"domain_compatible\":true},{\"component\":\"ansible\",\"version\":\"0.30.4\",\"package\":\"pulp-ansible\",\"module\":\"pulp_ansible.app\",\"domain_compatible\":true},{\"component\":\"container\",\"version\":\"2.30.1\",\"package\":\"pulp-container\",\"module\":\"pulp_container.app\",\"domain_compatible\":true},{\"component\":\"deb\",\"version\":\"3.11.1\",\"package\":\"pulp_deb\",\"module\":\"pulp_deb.app\",\"domain_compatible\":true},{\"component\":\"gem\",\"version\":\"0.9.0\",\"package\":\"pulp-gem\",\"module\":\"pulp_gem.app\",\"domain_compatible\":true},{\"component\":\"hugging_face\",\"version\":\"0.3.2\",\"package\":\"pulp_hugging_face\",\"module\":\"pulp_hugging_face.app\",\"domain_compatible\":true},{\"component\":\"maven\",\"version\":\"0.38.0\",\"package\":\"pulp-maven\",\"module\":\"pulp_maven.app\",\"domain_compatible\":true},{\"component\":\"npm\",\"version\":\"0.11.0\",\"package\":\"pulp-npm\",\"module\":\"pulp_npm.app\",\"domain_compatible\":true},{\"component\":\"python\",\"version\":\"3.38.2\",\"package\":\"pulp-python\",\"module\":\"pulp_python.app\",\"domain_compatible\":true},{\"component\":\"rpm\",\"version\":\"3.39.5\",\"package\":\"pulp-rpm\",\"module\":\"pulp_rpm.app\",\"domain_compatible\":true},{\"component\":\"certguard\",\"version\":\"3.125.2\",\"package\":\"pulpcore\",\"module\":\"pulp_certguard.app\",\"domain_compatible\":true},{\"component\":\"file\",\"version\":\"3.125.2\",\"package\":\"pulpcore\",\"module\":\"pulp_file.app\",\"domain_compatible\":true}],\"online_workers\":[{\"name\":\"1399@ec69e0b4c83b\",\"last_heartbeat\":\"2026-12-10T00:47:25.097104Z\",\"versions\":{\"deb\":\"3.11.1\",\"gem\":\"0.9.0\",\"npm\":\"0.11.0\",\"rpm\":\"3.39.5\",\"core\":\"3.125.2\",\"file\":\"3.125.2\",\"maven\":\"0.38.0\",\"python\":\"3.38.2\",\"ansible\":\"0.30.4\",\"certguard\":\"3.125.2\",\"container\":\"2.30.1\",\"hugging_face\":\"0.3.2\"}},{\"name\":\"1351@ec69e0b4c83b\",\"last_heartbeat\":\"2026-12-10T00:47:25.097368Z\",\"versions\":{\"deb\":\"3.11.1\",\"gem\":\"0.9.0\",\"npm\":\"0.11.0\",\"rpm\":\"3.39.5\",\"core\":\"3.125.2\",\"file\":\"3.125.2\",\"maven\":\"0.38.0\",\"python\":\"3.38.2\",\"ansible\":\"0.30.4\",\"certguard\":\"3.125.2\",\"container\":\"2.30.1\",\"hugging_face\":\"0.3.2\"}}],\"online_api_apps\":[{\"name\":\"1405@ec69e0b4c83b\",\"last_heartbeat\":\"2026-12-10T00:46:59.413814Z\",\"versions\":{\"deb\":\"3.11.1\",\"gem\":\"0.9.0\",\"npm\":\"0.11.0\",\"rpm\":\"3.39.5\",\"core\":\"3.125.2\",\"file\":\"3.125.2\",\"maven\":\"0.38.0\",\"python\":\"3.38.2\",\"ansible\":\"0.30.4\",\"certguard\":\"3.125.2\",\"container\":\"2.30.1\",\"hugging_face\":\"0.3.2\"}},{\"name\":\"1404@ec69e0b4c83b\",\"last_heartbeat\":\"2026-12-10T00:46:59.414528Z\",\"versions\":{\"deb\":\"3.11.1\",\"gem\":\"0.9.0\",\"npm\":\"0.11.0\",\"rpm\":\"3.39.5\",\"core\":\"3.125.2\",\"file\":\"3.125.2\",\"maven\":\"0.38.0\",\"python\":\"3.38.2\",\"ansible\":\"0.30.4\",\"certguard\":\"3.125.2\",\"container\":\"2.30.1\",\"hugging_face\":\"0.3.2\"}}],\"online_content_apps\":[{\"name\":\"1428@ec69e0b4c83b\",\"last_heartbeat\":\"2026-12-10T00:47:29.879549Z\",\"versions\":{\"deb\":\"3.11.1\",\"gem\":\"0.9.0\",\"npm\":\"0.11.0\",\"rpm\":\"3.39.5\",\"core\":\"3.125.2\",\"file\":\"3.125.2\",\"maven\":\"0.38.0\",\"python\":\"3.38.2\",\"ansible\":\"0.30.4\",\"certguard\":\"3.125.2\",\"container\":\"2.30.1\",\"hugging_face\":\"0.3.2\"}},{\"name\":\"1431@ec69e0b4c83b\",\"last_heartbeat\":\"2026-12-10T00:47:29.881568Z\",\"versions\":{\"deb\":\"3.11.1\",\"gem\":\"0.9.0\",\"npm\":\"0.11.0\",\"rpm\":\"3.39.5\",\"core\":\"3.125.2\",\"file\":\"3.125.2\",\"maven\":\"0.38.0\",\"python\":\"3.38.2\",\"ansible\":\"0.30.4\",\"certguard\":\"3.125.2\",\"container\":\"2.30.1\",\"hugging_face\":\"0.3.2\"}}],\"database_connection\":{\"connected\":true},\"redis_connection\":{\"connected\":true},\"storage\":{\"total\":144284057600,\"used\":16122949632,\"free\":128161107968},\"content_settings\":{\"content_origin\":\"http://localhost:8080/\",\"content_path_prefix\":\"/pulp/content/\"},\"domain_enabled\":false}"
                 }
             }
         }

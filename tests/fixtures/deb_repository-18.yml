@@ -1,0 +1,76 @@
+{
+    "version": 1,
+    "interactions": [
+        {
+            "request": {
+                "method": "GET",
+                "uri": "http://pulp.example.org/pulp/api/v3/repositories/deb/apt/?name=test_deb_repository&offset=0&limit=1",
+                "body": null,
+                "headers": {
+                    "User-Agent": [
+                        "Squeezer/0.5.0-dev"
+                    ],
+                    "Accept-Encoding": [
+                        "gzip, deflate"
+                    ],
+                    "Accept": [
+                        "application/json"
+                    ],
+                    "Connection": [
+                        "keep-alive"
+                    ]
+                }
+            },
+            "response": {
+                "status": {
+                    "code": 200,
+                    "message": "OK"
+                },
+                "headers": {
+                    "Access-Control-Expose-Headers": [
+                        "Correlation-ID"
+                    ],
+                    "Connection": [
+                        "keep-alive"
+                    ],
+                    "Cross-Origin-Opener-Policy": [
+                        "same-origin"
+                    ],
+                    "Server": [
+                        "nginx/1.26.3"
+                    ],
+                    "X-Frame-Options": [
+                        "DENY"
+                    ],
+                    "Content-Length": [
+                        "926"
+                    ],
+                    "Date": [
+                        "Thu, 10 Dec 2026 00:47:47 GMT"
+                    ],
+                    "Allow": [
+                        "GET, POST, HEAD, OPTIONS"
+                    ],
+                    "X-Content-Type-Options": [
+                        "nosniff"
+                    ],
+                    "Correlation-ID": [
+                        "1098cd764ed74b91a74097a65aaefe57"
+                    ],
+                    "Referrer-Policy": [
+                        "same-origin"
+                    ],
+                    "Content-Type": [
+                        "application/json"
+                    ],
+                    "Vary": [
+                        "Accept"
+                    ]
+                },
+                "body": {
+                    "string": "{\"count\":1,\"next\":null,\"previous\":null,\"results\":[{\"pulp_href\":\"/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/\",\"prn\":\"prn:deb.aptrepository:01a25d6b-7ec8-74ac-9144-ade061baba83\",\"pulp_created\":\"2026-12-10T00:47:35.624506Z\",\"pulp_last_updated\":\"2026-12-10T00:47:46.392508Z\",\"versions_href\":\"/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/versions/\",\"pulp_labels\":{\"test_label\":\"1\"},\"latest_version_href\":\"/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/versions/0/\",\"name\":\"test_deb_repository\",\"description\":null,\"retain_repo_versions\":5,\"retain_checkpoints\":2,\"remote\":null,\"autopublish\":false,\"publish_upstream_release_fields\":true,\"signing_service\":null,\"signing_service_release_overrides\":{},\"package_signing_fingerprint_release_overrides\":{},\"package_signing_service\":null,\"package_signing_fingerprint\":null,\"excluded_package_metadata_fields\":[]}]}"
+                }
+            }
+        }
+    ]
+}

@@ -52,6 +52,7 @@ options:
     type: dict
     version_added: "0.4.0"
 extends_documentation_fragment:
+  - pulp.squeezer.pulp.repository
   - pulp.squeezer.pulp.entity_state
   - pulp.squeezer.pulp
 author:
@@ -107,7 +108,9 @@ RETURN = r"""
 import json
 import traceback
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpEntityAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpRepositoryAnsibleModule,
+)
 
 try:
     from pulp_glue.rpm.context import PulpRpmRemoteContext, PulpRpmRepositoryContext
@@ -123,13 +126,12 @@ DESIRED_KEYS = {
     "remote",
     "repo_config",
     "retain_package_versions",
-    "retain_repo_versions",
     "pulp_labels",
 }
 
 
 def main():
-    with PulpEntityAnsibleModule(
+    with PulpRepositoryAnsibleModule(
         context_class=PulpRpmRepositoryContext,
         entity_singular="repository",
         entity_plural="repositories",
@@ -140,7 +142,6 @@ def main():
             "remote": {},
             "repo_config": {"type": "raw"},
             "retain_package_versions": {"type": "int"},
-            "retain_repo_versions": {"type": "int"},
             "pulp_labels": {"type": "dict"},
         },
         required_if=[("state", "present", ["name"]), ("state", "absent", ["name"])],

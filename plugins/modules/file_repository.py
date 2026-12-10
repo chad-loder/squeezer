@@ -29,6 +29,7 @@ options:
     type: dict
     version_added: "0.4.0"
 extends_documentation_fragment:
+  - pulp.squeezer.pulp.repository
   - pulp.squeezer.pulp.entity_state
   - pulp.squeezer.pulp
 author:
@@ -78,7 +79,9 @@ RETURN = r"""
 
 import traceback
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpEntityAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpRepositoryAnsibleModule,
+)
 
 try:
     from pulp_glue.file.context import PulpFileRepositoryContext
@@ -96,7 +99,7 @@ DESIRED_KEYS = {
 
 
 def main():
-    with PulpEntityAnsibleModule(
+    with PulpRepositoryAnsibleModule(
         context_class=PulpFileRepositoryContext,
         entity_singular="repository",
         entity_plural="repositories",

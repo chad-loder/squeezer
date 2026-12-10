@@ -9,6 +9,8 @@
       username: "{{ pulp_username }}"
       password: "{{ pulp_password }}"
       validate_certs: "{{ pulp_validate_certs | default(true) }}"
+    pulp.squeezer.status:
+      <<: *pulp_connection_details
     pulp.squeezer.rpm_remote:
       <<: *pulp_connection_details
   tasks:
@@ -37,6 +39,13 @@
   module_defaults:
     <<: *pulp_module_defaults
   tasks:
+    - name: Read server versions
+      pulp.squeezer.status: {}
+      register: status_result
+    - name: Record whether repositories can retain checkpoints
+      ansible.builtin.set_fact:
+        checkpoints_supported: "{{ (status_result.status.versions | items2dict(key_name='component', value_name='version')).core is version('3.106', '>=') }}"
+
     - name: Retrieve remote
       pulp.squeezer.rpm_remote:
         name: test_rpm_remote
@@ -240,6 +249,32 @@
           - 'result.changed == false'
           - 'result.repository.description == "repository created via ansible"'
           - 'result.repository.autopublish == true'
+
+    - name: Set retention of repository
+      pulp.squeezer.rpm_repository:
+        name: test_rpm_repository
+        retain_repo_versions: 3
+        retain_checkpoints: "{{ 2 if checkpoints_supported else omit }}"
+        state: present
+      register: result
+    - name: Verify set retention of repository
+      assert:
+        that:
+          - result.changed == true
+          - result.repository.retain_repo_versions == 3
+          - (not checkpoints_supported) or result.repository.retain_checkpoints == 2
+
+    - name: Set retention of repository (2nd try)
+      pulp.squeezer.rpm_repository:
+        name: test_rpm_repository
+        retain_repo_versions: 3
+        retain_checkpoints: "{{ 2 if checkpoints_supported else omit }}"
+        state: present
+      register: result
+    - name: Verify set retention of repository (2nd try)
+      assert:
+        that:
+          - result.changed == false
 
     - name: List repositories
       pulp.squeezer.rpm_repository: {}

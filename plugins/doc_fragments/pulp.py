@@ -87,6 +87,20 @@ options:
       - present
 """
 
+    REPOSITORY = r"""
+options:
+  retain_repo_versions:
+    description:
+      - Maximum number of repository versions to keep
+    type: int
+    version_added: "0.5.0"
+  retain_checkpoints:
+    description:
+      - Maximum number of checkpoint publications to keep
+      - Requires pulpcore 3.106 or later.
+    type: int
+    version_added: "0.5.0"
+"""
     REMOTE = r"""
 options:
   name:

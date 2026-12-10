@@ -9,6 +9,8 @@
       username: "{{ pulp_username }}"
       password: "{{ pulp_password }}"
       validate_certs: "{{ pulp_validate_certs | default(true) }}"
+    pulp.squeezer.status:
+      <<: *pulp_connection_details
   tasks:
     - name: Make repository absent
       pulp.squeezer.python_repository:
@@ -26,6 +28,13 @@
   module_defaults:
     <<: *pulp_module_defaults
   tasks:
+    - name: Read server versions
+      pulp.squeezer.status: {}
+      register: status_result
+    - name: Record whether repositories can retain checkpoints
+      ansible.builtin.set_fact:
+        checkpoints_supported: "{{ (status_result.status.versions | items2dict(key_name='component', value_name='version')).core is version('3.106', '>=') }}"
+
     - name: Create repository
       pulp.squeezer.python_repository:
         name: test_python_repository
@@ -81,6 +90,32 @@
         that:
           - result.changed == false
           - result.repository.description == "repository created via ansible"
+
+    - name: Set retention of repository
+      pulp.squeezer.python_repository:
+        name: test_python_repository
+        retain_repo_versions: 5
+        retain_checkpoints: "{{ 2 if checkpoints_supported else omit }}"
+        state: present
+      register: result
+    - name: Verify set retention of repository
+      assert:
+        that:
+          - result.changed == true
+          - result.repository.retain_repo_versions == 5
+          - (not checkpoints_supported) or result.repository.retain_checkpoints == 2
+
+    - name: Set retention of repository (2nd try)
+      pulp.squeezer.python_repository:
+        name: test_python_repository
+        retain_repo_versions: 5
+        retain_checkpoints: "{{ 2 if checkpoints_supported else omit }}"
+        state: present
+      register: result
+    - name: Verify set retention of repository (2nd try)
+      assert:
+        that:
+          - result.changed == false
 
     - name: List repositories
       pulp.squeezer.python_repository: {}

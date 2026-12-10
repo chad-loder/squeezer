@@ -29,6 +29,7 @@ options:
     type: dict
     version_added: "0.4.0"
 extends_documentation_fragment:
+  - pulp.squeezer.pulp.repository
   - pulp.squeezer.pulp.entity_state
   - pulp.squeezer.pulp
 author:
@@ -90,7 +91,7 @@ import traceback
 
 from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
     GLUE_DEB_VERSION_SPEC,
-    PulpEntityAnsibleModule,
+    PulpRepositoryAnsibleModule,
     assert_version,
 )
 
@@ -109,7 +110,7 @@ except ImportError:
 
 
 def main():
-    with PulpEntityAnsibleModule(
+    with PulpRepositoryAnsibleModule(
         context_class=PulpAptRepositoryContext,
         entity_singular="repository",
         entity_plural="repositories",

@@ -22,7 +22,12 @@ def assert_version(spec, version, name):
 try:
     from packaging.requirements import SpecifierSet
     from pulp_glue.common import __version__ as pulp_glue_version
-    from pulp_glue.common.context import PulpContext, PulpException, PulpNoWait
+    from pulp_glue.common.context import (
+        PluginRequirement,
+        PulpContext,
+        PulpException,
+        PulpNoWait,
+    )
 
     if SpecifierSet(">=0.38").contains(pulp_glue_version):
         from pulp_glue.common.authentication import BasicAuthProvider
@@ -229,6 +234,32 @@ class PulpEntityAnsibleModule(PulpAnsibleModule):
 
     def process_special(self, entity, natural_key, desired_attributes, defaults=None):
         raise SqueezerException(f"Invalid state '{self.state}'.")
+
+
+class PulpRepositoryAnsibleModule(PulpEntityAnsibleModule):
+    def __init__(self, **kwargs):
+        argument_spec = {
+            "retain_repo_versions": {"type": "int"},
+            "retain_checkpoints": {"type": "int"},
+        }
+        argument_spec.update(kwargs.pop("argument_spec", {}))
+
+        kwargs.setdefault("entity_singular", "repository")
+        kwargs.setdefault("entity_plural", "repositories")
+
+        super().__init__(argument_spec=argument_spec, **kwargs)
+
+    def process(self, natural_key, desired_attributes, defaults=None):
+        for key in ["retain_repo_versions", "retain_checkpoints"]:
+            if self.params[key] is not None:
+                desired_attributes[key] = self.params[key]
+        if self.state == "present" and "retain_checkpoints" in desired_attributes:
+            # Older servers ignore the field, which would never converge.
+            self.pulp_ctx.needs_plugin(
+                PluginRequirement("core", specifier=">=3.106.0", feature="retain_checkpoints")
+            )
+
+        super().process(natural_key, desired_attributes, defaults=defaults)
 
 
 class PulpRemoteAnsibleModule(PulpEntityAnsibleModule):

@@ -27,48 +27,202 @@
                     "message": "OK"
                 },
                 "headers": {
-                    "Content-Type": [
-                        "application/json"
+                    "X-Frame-Options": [
+                        "DENY"
                     ],
                     "Date": [
-                        "Wed, 09 Dec 2026 21:30:16 GMT"
-                    ],
-                    "Vary": [
-                        "Accept"
+                        "Thu, 10 Dec 2026 00:47:44 GMT"
                     ],
                     "X-Content-Type-Options": [
                         "nosniff"
                     ],
-                    "Referrer-Policy": [
-                        "same-origin"
+                    "Content-Type": [
+                        "application/json"
                     ],
-                    "Server": [
-                        "nginx/1.26.3"
-                    ],
-                    "Cross-Origin-Opener-Policy": [
-                        "same-origin"
-                    ],
-                    "Access-Control-Expose-Headers": [
-                        "Correlation-ID"
-                    ],
-                    "Correlation-ID": [
-                        "50de652beff2462aa014ae4bb905cb33"
-                    ],
-                    "X-Frame-Options": [
-                        "DENY"
-                    ],
-                    "Connection": [
-                        "keep-alive"
+                    "Vary": [
+                        "Accept"
                     ],
                     "Allow": [
                         "GET, POST, HEAD, OPTIONS"
                     ],
+                    "Server": [
+                        "nginx/1.26.3"
+                    ],
+                    "Referrer-Policy": [
+                        "same-origin"
+                    ],
+                    "Cross-Origin-Opener-Policy": [
+                        "same-origin"
+                    ],
                     "Content-Length": [
-                        "932"
+                        "1018"
+                    ],
+                    "Correlation-ID": [
+                        "41cf551fd06c4ed1a898d61ab6fb5b97"
+                    ],
+                    "Connection": [
+                        "keep-alive"
+                    ],
+                    "Access-Control-Expose-Headers": [
+                        "Correlation-ID"
                     ]
                 },
                 "body": {
-                    "string": "{\"count\":1,\"next\":null,\"previous\":null,\"results\":[{\"pulp_href\":\"/pulp/api/v3/repositories/deb/apt/01a25cb6-afd9-7691-a88a-7692b04f4737/\",\"prn\":\"prn:deb.aptrepository:01a25cb6-afd9-7691-a88a-7692b04f4737\",\"pulp_created\":\"2026-12-09T21:30:06.169888Z\",\"pulp_last_updated\":\"2026-12-09T21:30:15.270016Z\",\"versions_href\":\"/pulp/api/v3/repositories/deb/apt/01a25cb6-afd9-7691-a88a-7692b04f4737/versions/\",\"pulp_labels\":{\"test_label\":\"1\"},\"latest_version_href\":\"/pulp/api/v3/repositories/deb/apt/01a25cb6-afd9-7691-a88a-7692b04f4737/versions/0/\",\"name\":\"test_deb_repository\",\"description\":null,\"retain_repo_versions\":null,\"retain_checkpoints\":null,\"remote\":null,\"autopublish\":false,\"publish_upstream_release_fields\":true,\"signing_service\":null,\"signing_service_release_overrides\":{},\"package_signing_fingerprint_release_overrides\":{},\"package_signing_service\":null,\"package_signing_fingerprint\":null,\"excluded_package_metadata_fields\":[]}]}"
+                    "string": "{\"count\":1,\"next\":null,\"previous\":null,\"results\":[{\"pulp_href\":\"/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/\",\"prn\":\"prn:deb.aptrepository:01a25d6b-7ec8-74ac-9144-ade061baba83\",\"pulp_created\":\"2026-12-10T00:47:35.624506Z\",\"pulp_last_updated\":\"2026-12-10T00:47:42.262137Z\",\"versions_href\":\"/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/versions/\",\"pulp_labels\":{\"test_label\":\"1\"},\"latest_version_href\":\"/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/versions/0/\",\"name\":\"test_deb_repository\",\"description\":\"repository created via ansible\",\"retain_repo_versions\":5,\"retain_checkpoints\":2,\"remote\":\"/pulp/api/v3/remotes/deb/apt/01a25d6b-7680-75f8-8f79-6616fba6fc9f/\",\"autopublish\":false,\"publish_upstream_release_fields\":true,\"signing_service\":null,\"signing_service_release_overrides\":{},\"package_signing_fingerprint_release_overrides\":{},\"package_signing_service\":null,\"package_signing_fingerprint\":null,\"excluded_package_metadata_fields\":[]}]}"
+                }
+            }
+        },
+        {
+            "request": {
+                "method": "PATCH",
+                "uri": "http://pulp.example.org/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/",
+                "body": "{\"description\": null}",
+                "headers": {
+                    "User-Agent": [
+                        "Squeezer/0.5.0-dev"
+                    ],
+                    "Accept-Encoding": [
+                        "gzip, deflate"
+                    ],
+                    "Accept": [
+                        "application/json"
+                    ],
+                    "Connection": [
+                        "keep-alive"
+                    ],
+                    "Correlation-Id": [
+                        "41cf551fd06c4ed1a898d61ab6fb5b97"
+                    ],
+                    "Content-Type": [
+                        "application/json"
+                    ],
+                    "Content-Length": [
+                        "21"
+                    ]
+                }
+            },
+            "response": {
+                "status": {
+                    "code": 202,
+                    "message": "Accepted"
+                },
+                "headers": {
+                    "X-Frame-Options": [
+                        "DENY"
+                    ],
+                    "Date": [
+                        "Thu, 10 Dec 2026 00:47:44 GMT"
+                    ],
+                    "X-Content-Type-Options": [
+                        "nosniff"
+                    ],
+                    "Content-Type": [
+                        "application/json"
+                    ],
+                    "Vary": [
+                        "Accept"
+                    ],
+                    "Allow": [
+                        "GET, PUT, PATCH, DELETE, HEAD, OPTIONS"
+                    ],
+                    "Server": [
+                        "nginx/1.26.3"
+                    ],
+                    "Referrer-Policy": [
+                        "same-origin"
+                    ],
+                    "Cross-Origin-Opener-Policy": [
+                        "same-origin"
+                    ],
+                    "Content-Length": [
+                        "67"
+                    ],
+                    "Correlation-ID": [
+                        "41cf551fd06c4ed1a898d61ab6fb5b97"
+                    ],
+                    "Connection": [
+                        "keep-alive"
+                    ],
+                    "Access-Control-Expose-Headers": [
+                        "Correlation-ID"
+                    ]
+                },
+                "body": {
+                    "string": "{\"task\":\"/pulp/api/v3/tasks/01a25d6b-a31a-7436-b951-dd924e006d88/\"}"
+                }
+            }
+        },
+        {
+            "request": {
+                "method": "GET",
+                "uri": "http://pulp.example.org/pulp/api/v3/tasks/01a25d6b-a31a-7436-b951-dd924e006d88/",
+                "body": null,
+                "headers": {
+                    "User-Agent": [
+                        "Squeezer/0.5.0-dev"
+                    ],
+                    "Accept-Encoding": [
+                        "gzip, deflate"
+                    ],
+                    "Accept": [
+                        "application/json"
+                    ],
+                    "Connection": [
+                        "keep-alive"
+                    ],
+                    "Correlation-Id": [
+                        "41cf551fd06c4ed1a898d61ab6fb5b97"
+                    ]
+                }
+            },
+            "response": {
+                "status": {
+                    "code": 200,
+                    "message": "OK"
+                },
+                "headers": {
+                    "X-Frame-Options": [
+                        "DENY"
+                    ],
+                    "Date": [
+                        "Thu, 10 Dec 2026 00:47:45 GMT"
+                    ],
+                    "X-Content-Type-Options": [
+                        "nosniff"
+                    ],
+                    "Content-Type": [
+                        "application/json"
+                    ],
+                    "Vary": [
+                        "Accept"
+                    ],
+                    "Allow": [
+                        "GET, PATCH, DELETE, HEAD, OPTIONS"
+                    ],
+                    "Server": [
+                        "nginx/1.26.3"
+                    ],
+                    "Referrer-Policy": [
+                        "same-origin"
+                    ],
+                    "Cross-Origin-Opener-Policy": [
+                        "same-origin"
+                    ],
+                    "Content-Length": [
+                        "1791"
+                    ],
+                    "Correlation-ID": [
+                        "41cf551fd06c4ed1a898d61ab6fb5b97"
+                    ],
+                    "Connection": [
+                        "keep-alive"
+                    ],
+                    "Access-Control-Expose-Headers": [
+                        "Correlation-ID"
+                    ]
+                },
+                "body": {
+                    "string": "{\"pulp_href\":\"/pulp/api/v3/tasks/01a25d6b-a31a-7436-b951-dd924e006d88/\",\"prn\":\"prn:core.task:01a25d6b-a31a-7436-b951-dd924e006d88\",\"pulp_created\":\"2026-12-10T00:47:44.924005Z\",\"pulp_last_updated\":\"2026-12-10T00:47:44.922961Z\",\"state\":\"completed\",\"name\":\"pulpcore.app.tasks.base.ageneral_update\",\"logging_cid\":\"41cf551fd06c4ed1a898d61ab6fb5b97\",\"created_by\":\"/pulp/api/v3/users/1/\",\"unblocked_at\":\"2026-12-10T00:47:44.934352Z\",\"started_at\":\"2026-12-10T00:47:44.937752Z\",\"finished_at\":\"2026-12-10T00:47:44.944434Z\",\"error\":null,\"worker\":null,\"parent_task\":null,\"child_tasks\":[],\"task_group\":null,\"progress_reports\":[],\"created_resources\":[],\"created_resource_prns\":[],\"reserved_resources_record\":[\"prn:deb.aptrepository:01a25d6b-7ec8-74ac-9144-ade061baba83\",\"shared:prn:core.domain:6c4fcc42-d1db-4913-b6d0-0f1cc1904ab7\"],\"result\":{\"prn\":\"prn:deb.aptrepository:01a25d6b-7ec8-74ac-9144-ade061baba83\",\"name\":\"test_deb_repository\",\"remote\":\"/pulp/api/v3/remotes/deb/apt/01a25d6b-7680-75f8-8f79-6616fba6fc9f/\",\"pulp_href\":\"/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/\",\"autopublish\":false,\"description\":null,\"pulp_labels\":{\"test_label\":\"1\"},\"pulp_created\":\"2026-12-10T00:47:35.624506Z\",\"versions_href\":\"/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/versions/\",\"signing_service\":null,\"pulp_last_updated\":\"2026-12-10T00:47:44.940831Z\",\"retain_checkpoints\":2,\"latest_version_href\":\"/pulp/api/v3/repositories/deb/apt/01a25d6b-7ec8-74ac-9144-ade061baba83/versions/0/\",\"retain_repo_versions\":5,\"package_signing_service\":null,\"package_signing_fingerprint\":null,\"publish_upstream_release_fields\":true,\"excluded_package_metadata_fields\":[],\"signing_service_release_overrides\":{},\"package_signing_fingerprint_release_overrides\":{}},\"pulp_api_version\":\"v3\"}"
                 }
             }
         }

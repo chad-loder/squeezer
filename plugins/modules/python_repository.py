@@ -20,6 +20,7 @@ options:
       - Description of the repository
     type: str
 extends_documentation_fragment:
+  - pulp.squeezer.pulp.repository
   - pulp.squeezer.pulp.entity_state
   - pulp.squeezer.pulp
 author:
@@ -69,7 +70,9 @@ RETURN = r"""
 
 import traceback
 
-from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import PulpEntityAnsibleModule
+from ansible_collections.pulp.squeezer.plugins.module_utils.pulp_glue import (
+    PulpRepositoryAnsibleModule,
+)
 
 try:
     from pulp_glue.python.context import PulpPythonRepositoryContext
@@ -81,7 +84,7 @@ except ImportError:
 
 
 def main():
-    with PulpEntityAnsibleModule(
+    with PulpRepositoryAnsibleModule(
         context_class=PulpPythonRepositoryContext,
         entity_singular="repository",
         entity_plural="repositories",
